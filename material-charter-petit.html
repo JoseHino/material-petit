@@ -209,16 +209,17 @@ const ITEMS=[
  // Salvamento
  {id:"chal",cat:"salv",name:s=>s.zone===4?"Chalecos salvavidas adulto 150 N":"Chalecos salvavidas adulto 100 N",
   det:s=>"Uno por persona a bordo, patrón incluido. De espuma, ISO 12402-4"+(s.zone===4?" (en zona 4 la flotabilidad mínima es 150 N).":". En zonas 5, 6 y 7 basta con 100 N."),
-  ref:"Art. 7", req:s=>s.people, unit:"ud", price:s=>s.zone===4?48:30,
-  links:s=>[dec("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto"),amz("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto homologado"),gsh("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto")]},
+  ref:"Art. 7", req:s=>s.people, unit:"ud", price:s=>s.zone===4?48:15.65,
+  links:s=>s.zone===4?[dec("chaleco salvavidas 150N adulto"),gsh("chaleco salvavidas 150N adulto ISO 12402-3")]:[{t:"Nautichandler · Lalizas 100N ISO 12402-4 · 15,65 €",u:"https://nautichandler.com/es/15871-chaleco-salvavidas-escapulario-adulto-100n-ce-iso-12402-4.html"},{t:"Inox. Domínguez · 14,40 € (pocas unidades)",u:"https://inoxidablesdominguez.com/aros-chalecos-y-arneses/1228-chaleco-salvavidas-adulto-100n.html"}],
+  _old:s=>[dec("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto"),amz("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto homologado"),gsh("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto")]},
  {id:"chalnino",cat:"salv",name:"Chalecos salvavidas infantiles",det:"Hay que llevar chaleco adecuado al peso y talla de cada niño o bebé a bordo. Ten al menos un par de tallas distintas.",
   ref:"Art. 7.3",req:s=>s.kids,unit:"ud",price:()=>25,links:()=>[dec("chaleco salvavidas niño 100N"),amz("chaleco salvavidas infantil 100N")]},
  {id:"luzchal",cat:"salv",name:"Luces para los chalecos",det:"Obligatorias salvo que todas las salidas sean de día (zonas 4 a 7). Si vendes la puesta de sol y vuelves de noche, hacen falta.",
   ref:"Art. 7.1",req:s=>s.night?s.people+s.kids:0,rec:s=>s.people+s.kids,unit:"ud",price:()=>12,links:()=>[amz("luz chaleco salvavidas SOLAS"),gsh("luz chaleco salvavidas homologada")]},
  {id:"aro",cat:"salv",name:"Aro salvavidas con luz y rabiza",det:"Obligatorio hasta la zona 4. En zonas 5 a 7 no lo exige el RD, pero con pasajeros conviene llevarlo a mano en la bañera.",
   ref:"Art. 8",req:s=>s.zone<=4?1:0,rec:()=>1,unit:"ud",price:()=>110,links:()=>[amz("aro salvavidas homologado con luz y rabiza"),gsh("aro salvavidas homologado luz rabiza")]},
- {id:"bengalas",cat:"salv",name:"Bengalas de mano",det:"Tres en zonas 4, 5 y 6. Caducan (normalmente a los 3-4 años): fíjate en la fecha y guárdalas en un bote estanco.",
-  ref:"Art. 9",req:s=>s.zone<=6?3:0,unit:"ud",price:()=>20,links:()=>[amz("bengala de mano roja SOLAS"),gsh("bengalas de mano homologadas barco")]},
+ {id:"bengalas",cat:"salv",name:"Bengalas de mano",det:"Tres en zonas 4, 5 y 6. La ley prohíbe enviarlas por correo (RD 563/2010): se compran en tienda física. Pide SOLAS. Caducan (normalmente a los 3-4 años): fíjate en la fecha y guárdalas en un bote estanco.",
+  ref:"Art. 9",req:s=>s.zone<=6?3:0,unit:"ud",price:()=>9,links:()=>[{t:"La Tienda Náutica · SOLAS · 8,17 € (solo recogida)",u:"https://www.latiendanautica.es/seguridad,pirotecnia-homologada,bengala-mano-p-59905147.html"},{t:"Tiendas náuticas en Banús (Maps)",u:"https://www.google.com/maps/search/tienda+n%C3%A1utica+Puerto+Ban%C3%BAs"}]},
  {id:"cohetes",cat:"salv",name:"Cohetes con luz roja y paracaídas",det:"Solo a partir de la zona 4.",ref:"Art. 9",req:s=>s.zone<=4?3:0,unit:"ud",price:()=>48,links:()=>[gsh("cohete paracaídas luz roja SOLAS")]},
 
  // Navegación
@@ -241,7 +242,7 @@ const ITEMS=[
 
  // Radio
  {id:"vhf",cat:"radio",name:"Radio VHF con DSC",det:s=>s.zone===4?"Zona 4: VHF fija con radiotelefonía (y DSC).":s.zone===5?"Zona 5: VHF fija, o portátil. Una portátil flotante con DSC y GPS sirve y te la puedes llevar.":"La guía no la exige en zonas 6 y 7, pero en chárter es imprescindible y la bandera polaca la pide. La licencia de estación y el MMSI los da el Estado de bandera.",
-  ref:"Radio (RD 1185/2006)",req:s=>s.zone<=5?1:0,rec:()=>1,unit:"ud",price:()=>280,links:()=>[amz("VHF portátil DSC GPS flotante"),gsh("VHF portátil DSC GPS Standard Horizon HX890")]},
+  ref:"Radio (RD 1185/2006)",req:s=>s.zone<=5?1:0,rec:()=>1,unit:"ud",price:()=>298.75,links:()=>[{t:"Office-Easy · Navicom RT420DSC Max GPS · 298,75 €",u:"https://www.office-easy.es/navicom-rt420dsc-max-gps.html"},{t:"Iterin · Standard Horizon HX890E · 329,12 €",u:"https://iterin.com/vhf-portatil-standard-horizon-hx890e-dsc-13451.html"}]},
 
  // Fondeo
  {id:"ancla",cat:"fondeo",name:"Ancla de alto poder de agarre ≥ 21,3 kg",det:"Para 12,3 m de eslora (entre 20 kg a 12 m y 33 kg a 15 m). Si no es de alto poder de agarre, un tercio más de peso. Se puede repartir en dos anclas si la principal pesa al menos el 75 %.",
@@ -260,7 +261,7 @@ const ITEMS=[
 
  // Contraincendios
  {id:"extintor",cat:"fuego",name:"Extintores de polvo 2 kg, 34 B",det:"Tres en total: 1 por eslora (10-15 m), 1 más por uso comercial con L ≥ 10 m y 1 por el motor (unos 46 kW, entre 25 y 220 kW). Uno al alcance del puesto de gobierno. Con marca de la rueda de timón.",
-  ref:"Art. 15",req:()=>3,unit:"ud",price:()=>38,links:()=>[gsh("extintor polvo 2 kg 34B homologado barco MED"),amz("extintor 2kg polvo ABC barco homologado")]},
+  ref:"Art. 15",req:()=>3,unit:"ud",price:()=>35.27,links:()=>[{t:"Accesorio Náutico · Lalizas 2 kg MED (13A 89B C) · 35,27 €",u:"https://www.accesorionautico.com/extintor-de-polvo-2-kg-med-13a-89b-c-lalizas-en-es-hr-704442"}]},
  {id:"revext",cat:"fuego",name:"Revisión anual de los extintores",det:"Por empresa autorizada. Marca la casilla cuando esté hecha este año. Retimbrado cada 5 años y vida útil de 20.",ref:"Art. 15.9",req:()=>3,unit:"ud",price:()=>15,links:()=>[ggl("Buscar en Marbella","revisión extintores barco Marbella Puerto Banús")]},
  {id:"gas",cat:"fuego",name:"Detector de gas con alarma",det:"Obligatorio si la instalación de gas va total o parcialmente dentro del casco (cocina de butano). Alarma sonora y luminosa.",ref:"Art. 17",req:s=>s.gas?1:0,unit:"ud",price:()=>65,links:()=>[gsh("detector gas GLP barco 12V alarma"),amz("detector gas butano 12V barco alarma")]},
  {id:"manta",cat:"fuego",name:"Manta ignífuga para la cocina",det:"No obligatoria. Útil junto a los fogones.",ref:"Recomendado",req:()=>0,rec:()=>1,unit:"ud",price:()=>20,links:()=>[dec("manta ignífuga"),amz("manta ignífuga 1x1")]},
