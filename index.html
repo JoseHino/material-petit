@@ -242,12 +242,14 @@ const ITEMS=[
  {id:"bocina",cat:"nav",name:"Bocina de niebla",det:"De gas con membrana y botella de respeto, o manual de pistón.",ref:"Art. 10.4",req:()=>1,unit:"ud",price:()=>32,links:()=>[amz("bocina niebla gas barco recambio"),dec("bocina gas náutica")]},
  {id:"linterna",cat:"nav",name:"Linterna estanca con pilas de respeto",det:"De luz blanca.",ref:"Art. 12.2.f",req:()=>1,unit:"ud",price:()=>25,links:()=>[dec("linterna estanca flotante"),amz("linterna estanca flotante IPX7")]},
  {id:"reflector",cat:"nav",name:"Reflector de radar",det:"Obligatorio en cascos no metálicos como el tuyo. Comprueba si ya va en el palo.",ref:"Art. 12.2.g",req:()=>1,unit:"ud",price:()=>45,links:()=>[amz("reflector radar velero"),gsh("reflector de radar barco")]},
+ {id:"luces",cat:"nav",name:"Luces de navegación certificadas",det:"Las del Reglamento de abordajes (RIPA): costados, alcance y tope, y la de fondeo. Con 12,3 m de eslora tienen que estar certificadas (RD 701/2016, rueda de timón) aunque solo salgas de día. No vienen en la guía de Navas, pero el inspector las mira: comprueba que funcionan todas.",
+  ref:"Art. 10",req:()=>1,unit:"juego",price:()=>0,links:()=>[gsh("luces navegación LED homologadas velero rueda timón")]},
  {id:"tsalv",cat:"nav",name:"Tabla de señales de salvamento",det:"Del Código Internacional de Señales. Obligatoria si llevas radio.",ref:"Art. 12.2.h",req:()=>1,unit:"ud",price:()=>9,links:()=>[amz("tabla señales de salvamento código internacional")]},
  {id:"tband",cat:"nav",name:"Tabla de banderas de señales",det:"Del Código Internacional de Señales. Obligatoria si llevas radio.",ref:"Art. 12.2.i",req:()=>1,unit:"ud",price:()=>9,links:()=>[amz("tabla banderas código internacional de señales plastificada")]},
 
  // Radio
  {id:"vhf",cat:"radio",name:"Radio VHF con DSC",det:s=>s.zone===4?"Zona 4: VHF fija con radiotelefonía (y DSC).":s.zone===5?"Zona 5: VHF fija, o portátil. Una portátil flotante con DSC y GPS sirve y te la puedes llevar.":"La guía no la exige en zonas 6 y 7, pero en chárter es imprescindible y la bandera polaca la pide. La licencia de estación y el MMSI los da el Estado de bandera.",
-  ref:"Guía Navas · RD 1185/2006",req:s=>s.zone<=5?1:0,rec:()=>1,unit:"ud",price:()=>280,links:()=>[amz("VHF portátil DSC GPS flotante"),gsh("VHF portátil DSC GPS Standard Horizon HX890")]},
+  ref:"Radio (RD 1185/2006)",req:s=>s.zone<=5?1:0,rec:()=>1,unit:"ud",price:()=>280,links:()=>[amz("VHF portátil DSC GPS flotante"),gsh("VHF portátil DSC GPS Standard Horizon HX890")]},
 
  // Fondeo
  {id:"ancla",cat:"fondeo",name:"Ancla de alto poder de agarre ≥ 21,3 kg",det:"Para 12,3 m de eslora (entre 20 kg a 12 m y 33 kg a 15 m). Si no es de alto poder de agarre, un tercio más de peso. Se puede repartir en dos anclas si la principal pesa al menos el 75 %.",

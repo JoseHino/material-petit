@@ -1,0 +1,419 @@
+<title>Material del Petit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: carta náutica pálida; barra fija de presupuesto arriba, selector de zona, y el material agrupado por capítulos del RD 339/2021. */
+:root{
+  --bg:#EDF2F5; --paper:#FFFFFF; --ink:#102433; --muted:#566977; --line:#CAD6DE;
+  --accent:#D9540A; --accent-soft:#FBE7DA; --sea:#1D5D88; --sea-soft:#DDEAF3; --ok:#2B7A4B; --ok-soft:#DDF0E4;
+  --land:#F3E8CC;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A151E; --paper:#11202B; --ink:#E3ECF1; --muted:#93A6B3; --line:#243A4B;
+  --accent:#FF7B30; --accent-soft:#3A2214; --sea:#72B2DF; --sea-soft:#15304A; --ok:#5EC48C; --ok-soft:#14321F;
+  --land:#2A2517; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A151E; --paper:#11202B; --ink:#E3ECF1; --muted:#93A6B3; --line:#243A4B;
+  --accent:#FF7B30; --accent-soft:#3A2214; --sea:#72B2DF; --sea-soft:#15304A; --ok:#5EC48C; --ok-soft:#14321F;
+  --land:#2A2517; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+a{color:var(--sea)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Cabecera */
+header.top{padding-block:28px 18px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);font-weight:700;letter-spacing:.01em;margin-top:6px}
+.lede{max-width:66ch;color:var(--muted);margin:10px 0 0}
+
+/* Barra de presupuesto */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding-block:10px}
+.kpi{display:flex;flex-direction:column;min-width:0}
+.kpi .lab{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:20px}
+.kpi.main .val{font-size:28px;color:var(--accent)}
+.progress{flex:1 1 180px;min-width:150px}
+.track{height:8px;border-radius:4px;background:var(--sea-soft);overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--ok);width:0;transition:width .3s}
+.sync{font-size:12px;color:var(--muted);font-family:var(--f-mono)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+
+/* Zonas */
+section{padding-block:22px}
+h2{font-size:28px;font-weight:600;margin-bottom:12px}
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zone{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
+.zone:hover{border-color:var(--sea)}
+.zone[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.zone .zn{font-family:var(--f-display);font-size:24px;font-weight:700;line-height:1}
+.zone .zm{font-size:13px;color:var(--muted)}
+.zone .zs{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums;margin-top:4px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;align-self:flex-start}
+.tag.rec{background:var(--ok-soft);color:var(--ok)}
+.tag.no{background:var(--sea-soft);color:var(--muted)}
+.verdict{margin-top:14px;background:var(--land);border-radius:10px;padding:14px 16px;max-width:none}
+.verdict p{margin:0 0 8px;max-width:75ch}
+.verdict p:last-child{margin-bottom:0}
+
+/* Parámetros */
+.params{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px}
+.num{display:flex;align-items:center;gap:8px}
+.num input{width:62px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-family:var(--f-mono);text-align:right}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.sw input{width:18px;height:18px;accent-color:var(--sea)}
+
+/* Lista */
+.cat{margin-top:8px}
+.cat h3{font-size:21px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--sea);display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:2px solid var(--sea);padding-bottom:4px}
+.cat h3 .sub{font-family:var(--f-mono);font-size:13px;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:start}
+.row.have .name{text-decoration:line-through;text-decoration-color:var(--muted)}
+.row.have .money .sub{color:var(--muted)}
+.chk{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:2px;cursor:pointer;width:52px}
+.chk input{width:22px;height:22px;accent-color:var(--ok);cursor:pointer;margin:0}
+.chk span{font-size:10.5px;font-family:var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.info{min-width:0}
+.name{font-weight:700;font-size:16px}
+.det{color:var(--muted);font-size:14px;margin:2px 0 0;max-width:72ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px;font-size:13px}
+.st{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.st.ob{background:var(--accent-soft);color:var(--accent)}
+.st.re{background:var(--ok-soft);color:var(--ok)}
+.ref{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.links a{margin-right:10px;white-space:nowrap}
+.money{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.money .q{font-size:13px;color:var(--muted)}
+.money .pu{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.money .pu input{width:74px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);text-align:right;font-family:var(--f-mono);font-size:13px}
+.money .sub{font-size:17px;font-weight:600}
+@media (max-width:560px){
+  .row{grid-template-columns:auto minmax(0,1fr)}
+  .money{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;justify-content:flex-start;text-align:left}
+}
+details.notreq{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+details.notreq summary{cursor:pointer;font-weight:600}
+details.notreq ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.note h3{font-size:19px;margin-bottom:6px}
+.note p,.note li{font-size:14px;margin:0 0 6px}
+.note ul{padding-left:18px;margin:0}
+.reset{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+.reset:hover{border-color:var(--accent)}
+footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">P'tit Mousse · Jeanneau Sun Odyssey 42 CC · 12,3 m · Yanmar 4JH2TE (diésel)</div>
+  <h1>Material de seguridad para el chárter</h1>
+  <p class="lede">Lista según el RD 339/2021 y la guía de Navas Yachts (IIN-02-10, Anexo A). Elige la zona, marca lo que ya tienes a bordo y el presupuesto se ajusta solo. Los precios son orientativos (IVA incluido, octubre 2026) y puedes cambiarlos por los reales.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="kpi main"><span class="lab">Falta por comprar</span><span class="val" id="kPend">0 €</span></div>
+  <div class="kpi"><span class="lab">Lista completa</span><span class="val" id="kTot">0 €</span></div>
+  <div class="kpi progress"><span class="lab" id="kProgLab">Tienes 0 de 0</span><div class="track"><div class="fill" id="kFill"></div></div></div>
+  <div class="kpi"><span class="lab">Zona</span><span class="val" id="kZone">5</span></div>
+  <span class="sync" id="sync">Cargando…</span>
+</div></div>
+
+<main class="wrap">
+  <section id="zonas">
+    <h2>¿En qué zona vas a operar?</h2>
+    <div class="zones" id="zones"></div>
+    <div class="verdict" id="verdict">
+      <p><strong>Recomendación: zona 5.</strong> Una salida de 2 horas desde Puerto Banús no se aleja más de 5 millas de la costa. La zona 5 pide prácticamente el mismo material que la 6 (solo añade la VHF, que vas a llevar igualmente) y te da más margen para costear hasta Marbella o Estepona sin infringir nada.</p>
+      <p>La <strong>zona 7</strong> (aguas protegidas: dentro de puerto, radas y bahías abrigadas) no te sirve: la costa de Marbella es abierta. La <strong>zona 4</strong> (12 millas) ya exige aro salvavidas, cohetes con paracaídas y chalecos de 150 N, y no la necesitas para paseos cortos.</p>
+    </div>
+    <div class="params">
+      <label class="num" for="pPeople">Personas a bordo (adultos, patrón incluido) <input id="pPeople" type="number" min="1" max="12" step="1"></label>
+      <label class="num" for="pKids">Chalecos infantiles <input id="pKids" type="number" min="0" max="11" step="1"></label>
+      <label class="sw" for="pNight"><input id="pNight" type="checkbox"> Salidas al atardecer o de noche</label>
+      <label class="sw" for="pGas"><input id="pGas" type="checkbox"> Cocina de gas (butano) a bordo</label>
+      <label class="sw" for="pCrew"><input id="pCrew" type="checkbox"> Con patrón profesional</label>
+      <label class="sw" for="pNote"><input id="pNote" type="checkbox"> Aplicar la nota del art. 12 (cat. A/B con mesa de cartas)</label>
+      <label class="sw" for="pRec"><input id="pRec" type="checkbox"> Sumar los recomendados al presupuesto</label>
+    </div>
+  </section>
+
+  <section id="lista">
+    <h2>Lista de material</h2>
+    <div id="cats"></div>
+    <details class="notreq" id="notreq"><summary>No exigido en esta zona</summary><ul id="notreqList"></ul></details>
+  </section>
+
+  <section id="notas">
+    <h2>Antes de comprar</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>Con bandera polaca también se aplica</h3>
+        <p>El RD 339/2021 se aplica a cualquier embarcación que haga actividad comercial en aguas españolas, <em>cualquiera que sea su Estado de pabellón</em> (art. 2.1.b). Así que esta lista vale igual con la inscripción polaca como yate comercial.</p>
+        <p>La Karta Bezpieczeństwa polaca puede pedir cosas de más (por ejemplo, la VHF es obligatoria en sus zonas costeras desde 2015). Confírmalo con los gestores antes de comprar la radio y la licencia.</p>
+      </div>
+      <div class="note">
+        <h3>Qué vigilar en cada compra</h3>
+        <ul>
+          <li><strong>Extintores, compás y luces:</strong> con marca de la rueda de timón (RD 701/2016, MED). Revisión anual y retimbrado cada 5 años.</li>
+          <li><strong>Chalecos:</strong> ISO 12402-4 (100 N) o superior. Si son hinchables, hay que pasarlos por revisión.</li>
+          <li><strong>Bengalas:</strong> mira la fecha de caducidad al comprarlas.</li>
+          <li><strong>Botiquín:</strong> con patrón profesional va el del RD 258/1999 y se revisa con el Instituto Social de la Marina.</li>
+          <li><strong>Sin marcado CE:</strong> el barco navega en la zona que le asigne el certificado (art. 3.4). Pide que te asignen la zona 5.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  Fuentes: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268" target="_blank" rel="noopener">RD 339/2021 (BOE)</a> y la guía IIN-02-10 Anexo A de Navas Yachts. Fondeo calculado para 12,3 m interpolando la tabla del art. 11. Los enlaces abren búsquedas en Amazon, Decathlon o Google Shopping para comparar precios.
+  <div style="margin-top:10px"><button class="reset" id="resetBtn" type="button">Desmarcar todo y volver a los precios orientativos</button> <span id="resetAsk" hidden>¿Seguro? <button class="reset" id="resetYes" type="button">Sí, borrar</button> <button class="reset" id="resetNo" type="button">No</button></span></div>
+</div></footer>
+
+<script>
+(function(){
+const ZONES=[
+  {z:4,miles:"Hasta 12 millas de la costa"},
+  {z:5,miles:"Hasta 5 millas de abrigo o playa"},
+  {z:6,miles:"Hasta 2 millas de abrigo o playa"},
+  {z:7,miles:"Puertos, radas y bahías abrigadas"}
+];
+const amz=q=>({t:"Amazon",u:"https://www.amazon.es/s?k="+encodeURIComponent(q)});
+const gsh=q=>({t:"Comparar precios",u:"https://www.google.com/search?tbm=shop&q="+encodeURIComponent(q)});
+const dec=q=>({t:"Decathlon",u:"https://www.decathlon.es/es/search?Ntt="+encodeURIComponent(q)});
+const ggl=(t,q)=>({t:t,u:"https://www.google.com/search?q="+encodeURIComponent(q)});
+const navNote=s=>s.zone===4||s.note;
+
+const CATS=[
+ {id:"salv",name:"Salvamento"},
+ {id:"nav",name:"Navegación y señales"},
+ {id:"radio",name:"Radio"},
+ {id:"fondeo",name:"Fondeo"},
+ {id:"arm",name:"Armamento y botiquín"},
+ {id:"fuego",name:"Contraincendios"},
+ {id:"achique",name:"Achique"}
+];
+const ITEMS=[
+ // Salvamento
+ {id:"chal",cat:"salv",name:s=>s.zone===4?"Chalecos salvavidas adulto 150 N":"Chalecos salvavidas adulto 100 N",
+  det:s=>"Uno por persona a bordo, patrón incluido. De espuma, ISO 12402-4"+(s.zone===4?" (en zona 4 la flotabilidad mínima es 150 N).":". En zonas 5, 6 y 7 basta con 100 N."),
+  ref:"Art. 7", req:s=>s.people, unit:"ud", price:s=>s.zone===4?48:30,
+  links:s=>[dec("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto"),amz("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto homologado"),gsh("chaleco salvavidas "+(s.zone===4?"150N":"100N")+" adulto")]},
+ {id:"chalnino",cat:"salv",name:"Chalecos salvavidas infantiles",det:"Hay que llevar chaleco adecuado al peso y talla de cada niño o bebé a bordo. Ten al menos un par de tallas distintas.",
+  ref:"Art. 7.3",req:s=>s.kids,unit:"ud",price:()=>25,links:()=>[dec("chaleco salvavidas niño 100N"),amz("chaleco salvavidas infantil 100N")]},
+ {id:"luzchal",cat:"salv",name:"Luces para los chalecos",det:"Obligatorias salvo que todas las salidas sean de día (zonas 4 a 7). Si vendes la puesta de sol y vuelves de noche, hacen falta.",
+  ref:"Art. 7.1",req:s=>s.night?s.people+s.kids:0,rec:s=>s.people+s.kids,unit:"ud",price:()=>12,links:()=>[amz("luz chaleco salvavidas SOLAS"),gsh("luz chaleco salvavidas homologada")]},
+ {id:"aro",cat:"salv",name:"Aro salvavidas con luz y rabiza",det:"Obligatorio hasta la zona 4. En zonas 5 a 7 no lo exige el RD, pero con pasajeros conviene llevarlo a mano en la bañera.",
+  ref:"Art. 8",req:s=>s.zone<=4?1:0,rec:()=>1,unit:"ud",price:()=>110,links:()=>[amz("aro salvavidas homologado con luz y rabiza"),gsh("aro salvavidas homologado luz rabiza")]},
+ {id:"bengalas",cat:"salv",name:"Bengalas de mano",det:"Tres en zonas 4, 5 y 6. Caducan (normalmente a los 3-4 años): fíjate en la fecha y guárdalas en un bote estanco.",
+  ref:"Art. 9",req:s=>s.zone<=6?3:0,unit:"ud",price:()=>20,links:()=>[amz("bengala de mano roja SOLAS"),gsh("bengalas de mano homologadas barco")]},
+ {id:"cohetes",cat:"salv",name:"Cohetes con luz roja y paracaídas",det:"Solo a partir de la zona 4.",ref:"Art. 9",req:s=>s.zone<=4?3:0,unit:"ud",price:()=>48,links:()=>[gsh("cohete paracaídas luz roja SOLAS")]},
+
+ // Navegación
+ {id:"compas",cat:"nav",name:"Compás de gobierno",det:s=>s.zone===4?"Obligatorio en zona 4. Certificado según RD 701/2016.":"En zonas 5 a 7 solo es obligatorio por la nota del art. 12: barcos de categoría A o B con espacio cerrado de navegación (el SO 42 CC lo es). Certificado según RD 701/2016. Lo normal es que ya lo tengas en la bitácora.",
+  ref:"Art. 12",req:s=>navNote(s)?1:0,rec:()=>1,unit:"ud",price:()=>190,links:()=>[gsh("compás de gobierno homologado barco velero"),amz("compás náutico bitácora")]},
+ {id:"prism",cat:"nav",name:"Prismáticos 7×50",det:"Mismo criterio que el compás.",ref:"Art. 12",req:s=>navNote(s)?1:0,rec:()=>1,unit:"ud",price:()=>120,links:()=>[amz("prismáticos marinos 7x50 brújula"),dec("prismáticos 7x50 estancos")]},
+ {id:"cartas",cat:"nav",name:"Cartas náuticas de la zona",det:"Cartas actualizadas del Instituto Hidrográfico de la Marina que cubran de Estepona a Calaburras, más el portulano de Puerto Banús.",
+  ref:"Art. 12.2.c",req:s=>navNote(s)?2:0,unit:"ud",price:()=>22,links:()=>[ggl("Tienda IHM","Instituto Hidrográfico de la Marina venta cartas náuticas Marbella Estepona")]},
+ {id:"utiles",cat:"nav",name:"Útiles para las cartas",det:"Compás de puntas y transportador o regla Breton.",ref:"Art. 12.2.c",req:s=>navNote(s)?1:0,unit:"juego",price:()=>28,links:()=>[amz("compás de puntas náutico regla Breton"),gsh("transportador navegación Breton compás de puntas")]},
+ {id:"publi",cat:"nav",name:"Derrotero y Libro de faros",det:"Actualizados de la zona. En el Mediterráneo no hace falta el Anuario de mareas.",ref:"Art. 12.2.d",req:s=>navNote(s)?1:0,unit:"juego",price:()=>55,links:()=>[ggl("Publicaciones IHM","Instituto Hidrográfico de la Marina Derrotero Libro de faros comprar")]},
+ {id:"pabellon",cat:"nav",name:"Pabellón nacional (Polonia)",det:"El de la bandera en la que quede inscrito el barco. En todas las zonas.",ref:"Art. 12",req:()=>1,unit:"ud",price:()=>18,links:()=>[amz("bandera Polonia barco 30x45"),gsh("bandera náutica Polonia")]},
+ {id:"cortesia",cat:"nav",name:"Bandera de cortesía de España",det:"No la exige el RD, pero es lo correcto con bandera extranjera y lo miran en los controles.",ref:"Costumbre",req:()=>0,rec:()=>1,unit:"ud",price:()=>12,links:()=>[amz("bandera España barco 20x30 cortesía")]},
+ {id:"bocina",cat:"nav",name:"Bocina de niebla",det:"De gas con membrana y botella de respeto, o manual de pistón.",ref:"Art. 10.4",req:()=>1,unit:"ud",price:()=>32,links:()=>[amz("bocina niebla gas barco recambio"),dec("bocina gas náutica")]},
+ {id:"linterna",cat:"nav",name:"Linterna estanca con pilas de respeto",det:"De luz blanca.",ref:"Art. 12.2.f",req:()=>1,unit:"ud",price:()=>25,links:()=>[dec("linterna estanca flotante"),amz("linterna estanca flotante IPX7")]},
+ {id:"reflector",cat:"nav",name:"Reflector de radar",det:"Obligatorio en cascos no metálicos como el tuyo. Comprueba si ya va en el palo.",ref:"Art. 12.2.g",req:()=>1,unit:"ud",price:()=>45,links:()=>[amz("reflector radar velero"),gsh("reflector de radar barco")]},
+ {id:"luces",cat:"nav",name:"Luces de navegación certificadas",det:"Las del Reglamento de abordajes (RIPA): costados, alcance y tope, y la de fondeo. Con 12,3 m de eslora tienen que estar certificadas (RD 701/2016, rueda de timón) aunque solo salgas de día. No vienen en la guía de Navas, pero el inspector las mira: comprueba que funcionan todas.",
+  ref:"Art. 10",req:()=>1,unit:"juego",price:()=>0,links:()=>[gsh("luces navegación LED homologadas velero rueda timón")]},
+ {id:"tsalv",cat:"nav",name:"Tabla de señales de salvamento",det:"Del Código Internacional de Señales. Obligatoria si llevas radio.",ref:"Art. 12.2.h",req:()=>1,unit:"ud",price:()=>9,links:()=>[amz("tabla señales de salvamento código internacional")]},
+ {id:"tband",cat:"nav",name:"Tabla de banderas de señales",det:"Del Código Internacional de Señales. Obligatoria si llevas radio.",ref:"Art. 12.2.i",req:()=>1,unit:"ud",price:()=>9,links:()=>[amz("tabla banderas código internacional de señales plastificada")]},
+
+ // Radio
+ {id:"vhf",cat:"radio",name:"Radio VHF con DSC",det:s=>s.zone===4?"Zona 4: VHF fija con radiotelefonía (y DSC).":s.zone===5?"Zona 5: VHF fija, o portátil. Una portátil flotante con DSC y GPS sirve y te la puedes llevar.":"La guía no la exige en zonas 6 y 7, pero en chárter es imprescindible y la bandera polaca la pide. La licencia de estación y el MMSI los da el Estado de bandera.",
+  ref:"Radio (RD 1185/2006)",req:s=>s.zone<=5?1:0,rec:()=>1,unit:"ud",price:()=>280,links:()=>[amz("VHF portátil DSC GPS flotante"),gsh("VHF portátil DSC GPS Standard Horizon HX890")]},
+
+ // Fondeo
+ {id:"ancla",cat:"fondeo",name:"Ancla de alto poder de agarre ≥ 21,3 kg",det:"Para 12,3 m de eslora (entre 20 kg a 12 m y 33 kg a 15 m). Si no es de alto poder de agarre, un tercio más de peso. Se puede repartir en dos anclas si la principal pesa al menos el 75 %.",
+  ref:"Art. 11.4",req:()=>1,unit:"ud",price:()=>340,links:()=>[gsh("ancla delta 25 kg galvanizada"),amz("ancla barco 25 kg alto agarre")]},
+ {id:"cadena",cat:"fondeo",name:"Cadena galvanizada de 10 mm",det:"Mínimo 12,3 m (la eslora) y Ø 8,2 mm o más. Compra la medida que encaje en el barbotén del molinete.",ref:"Art. 11.2",req:()=>15,unit:"m",price:()=>8,links:()=>[gsh("cadena galvanizada 10 mm fondeo metro"),amz("cadena galvanizada 10mm barco")]},
+ {id:"estacha",cat:"fondeo",name:"Estacha de nylon de 14 mm para el fondeo",det:"Para completar una línea de fondeo de al menos 61,5 m (5 veces la eslora). Ø mínimo 12,2 mm.",ref:"Art. 11.1",req:()=>50,unit:"m",price:()=>2.4,links:()=>[gsh("cabo poliamida 14 mm fondeo"),amz("cabo fondeo nylon 14mm")]},
+ {id:"grilletes",cat:"fondeo",name:"Grilletes de unión",det:"No se pueden empalmar cadena y estacha sin grillete.",ref:"Art. 11.3",req:()=>2,unit:"ud",price:()=>8,links:()=>[amz("grillete acero inoxidable 10mm")]},
+
+ // Armamento
+ {id:"cana",cat:"arm",name:"Caña de gobierno de emergencia",det:"Obligatoria en veleros. El SO 42 CC la trae de serie para la mecha del timón: comprueba que está y que encaja.",ref:"Art. 13.1.a",req:()=>1,unit:"ud",price:()=>150,links:()=>[ggl("Buscar","caña emergencia Jeanneau Sun Odyssey 42 CC")]},
+ {id:"amarre",cat:"arm",name:"Estachas de amarre",det:"Dos como mínimo, de longitud y resistencia adecuadas (14-16 mm × 12-15 m para tu eslora).",ref:"Art. 13.1.b",req:()=>2,unit:"ud",price:()=>40,links:()=>[amz("cabo amarre barco 14mm 15m"),dec("cabo amarre 14 mm")]},
+ {id:"bichero",cat:"arm",name:"Bichero",det:"",ref:"Art. 13.1.c",req:()=>1,unit:"ud",price:()=>35,links:()=>[dec("bichero telescópico"),amz("bichero telescópico barco")]},
+ {id:"botiquin",cat:"arm",name:s=>s.crew?"Botiquín tipo C (RD 258/1999)":"Botiquín tipo balsa de salvamento",det:s=>s.crew?"Con tripulación profesional se aplica el RD 258/1999. Para navegación costera corresponde el tipo C. Su revisión la hace el Instituto Social de la Marina.":"Sin tripulación profesional solo es obligatorio en zonas 1 a 4.",
+  ref:"Art. 13.2",req:s=>(s.crew||s.zone<=4)?1:0,rec:()=>1,unit:"ud",price:()=>110,links:()=>[gsh("botiquín tipo C barco RD 258/1999")]},
+ {id:"guia",cat:"arm",name:"Guía sanitaria a bordo",det:"Obligatoria si llevas botiquín. La edita el Instituto Social de la Marina; imprímela y guárdala con el botiquín.",ref:"Art. 13.2.c",req:s=>(s.crew||s.zone<=4)?1:0,unit:"ud",price:()=>0,links:()=>[ggl("Buscar en el ISM","Guía sanitaria a bordo Instituto Social de la Marina pdf")]},
+
+ // Contraincendios
+ {id:"extintor",cat:"fuego",name:"Extintores de polvo 2 kg, 34 B",det:"Tres en total: 1 por eslora (10-15 m), 1 más por uso comercial con L ≥ 10 m y 1 por el motor (unos 46 kW, entre 25 y 220 kW). Uno al alcance del puesto de gobierno. Con marca de la rueda de timón.",
+  ref:"Art. 15",req:()=>3,unit:"ud",price:()=>38,links:()=>[gsh("extintor polvo 2 kg 34B homologado barco MED"),amz("extintor 2kg polvo ABC barco homologado")]},
+ {id:"revext",cat:"fuego",name:"Revisión anual de los extintores",det:"Por empresa autorizada. Marca la casilla cuando esté hecha este año. Retimbrado cada 5 años y vida útil de 20.",ref:"Art. 15.9",req:()=>3,unit:"ud",price:()=>15,links:()=>[ggl("Buscar en Marbella","revisión extintores barco Marbella Puerto Banús")]},
+ {id:"gas",cat:"fuego",name:"Detector de gas con alarma",det:"Obligatorio si la instalación de gas va total o parcialmente dentro del casco (cocina de butano). Alarma sonora y luminosa.",ref:"Art. 17",req:s=>s.gas?1:0,unit:"ud",price:()=>65,links:()=>[gsh("detector gas GLP barco 12V alarma"),amz("detector gas butano 12V barco alarma")]},
+ {id:"manta",cat:"fuego",name:"Manta ignífuga para la cocina",det:"No obligatoria. Útil junto a los fogones.",ref:"Recomendado",req:()=>0,rec:()=>1,unit:"ud",price:()=>20,links:()=>[dec("manta ignífuga"),amz("manta ignífuga 1x1")]},
+
+ // Achique
+ {id:"bomba",cat:"achique",name:"Bomba de achique manual fija, ≥ 30 l/min",det:"Con eslora de 12 m o más, 30 l/min en 45 emboladas. En velero, fija y manejable desde la bañera con todo cerrado. Lo normal es que ya la tengas: compruébala.",
+  ref:"Art. 20",req:()=>1,unit:"ud",price:()=>170,links:()=>[gsh("bomba achique manual fija Whale Gusher Titan"),amz("bomba achique manual barco fija")]},
+ {id:"balde",cat:"achique",name:"Balde de 5 litros con rabiza de 5 m",det:"Uno en zonas 4, 5 y 6.",ref:"Art. 20.1.b",req:s=>s.zone<=6?1:0,unit:"ud",price:()=>12,links:()=>[amz("balde náutico plegable 10 litros cabo"),dec("cubo plegable náutico")]},
+ {id:"bombaelec",cat:"achique",name:"Bomba de achique eléctrica automática",det:"No obligatoria con la manual, pero te avisa y achica sola en el amarre.",ref:"Recomendado",req:()=>0,rec:()=>1,unit:"ud",price:()=>75,links:()=>[amz("bomba achique automática 12V 2000 gph"),gsh("bomba sentina automática 12V")]}
+];
+
+const DEFAULTS={zone:5,people:12,kids:2,night:false,gas:true,crew:true,note:true,rec:false,have:{},price:{}};
+let S=JSON.parse(JSON.stringify(DEFAULTS));
+const LS="petit-material-v1";
+try{const raw=localStorage.getItem(LS);if(raw)S=Object.assign({},S,JSON.parse(raw));}catch(e){}
+
+const v=(x,s)=>typeof x==="function"?x(s):x;
+const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:0,maximumFractionDigits:n%1?2:0})+" €";
+const unitPrice=(it,s)=>(s.price&&typeof s.price[it.id]==="number")?s.price[it.id]:v(it.price,s);
+
+function status(it,s){
+  const r=it.req(s); if(r>0) return {k:"ob",q:r};
+  const rc=it.rec?it.rec(s):0; if(rc>0) return {k:"re",q:rc};
+  return {k:"no",q:0};
+}
+function totals(s){
+  let tot=0,pend=0,n=0,have=0;
+  ITEMS.forEach(it=>{const st=status(it,s);if(st.k==="no")return;
+    const inBudget=st.k==="ob"||s.rec; if(!inBudget)return;
+    const sub=st.q*unitPrice(it,s); n++; tot+=sub;
+    if(s.have[it.id])have++; else pend+=sub;});
+  return {tot,pend,n,have};
+}
+
+const $=id=>document.getElementById(id);
+function el(tag,attrs,kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){if(k==="text")e.textContent=attrs[k];else if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(c=>c&&e.appendChild(c));return e;}
+
+function renderZones(){
+  const box=$("zones");box.textContent="";
+  ZONES.forEach(z=>{
+    const s=Object.assign({},S,{zone:z.z,have:{}});const t=totals(s);
+    const b=el("button",{class:"zone",type:"button","aria-pressed":String(S.zone===z.z)},[
+      el("span",{class:"zn",text:"Zona "+z.z}),
+      el("span",{class:"zm",text:z.miles}),
+      el("span",{class:"zs",text:t.n+" artículos · "+eur(Math.round(t.tot))}),
+      z.z===5?el("span",{class:"tag rec",text:"Recomendada"}):z.z===7?el("span",{class:"tag no",text:"No vale en Marbella"}):null
+    ]);
+    b.addEventListener("click",()=>{S.zone=z.z;changed();});
+    box.appendChild(b);
+  });
+}
+
+function renderList(){
+  const box=$("cats");box.textContent="";const nr=$("notreqList");nr.textContent="";let nrCount=0;
+  CATS.forEach(c=>{
+    const items=ITEMS.filter(it=>it.cat===c.id).map(it=>({it,st:status(it,S)}));
+    const shown=items.filter(x=>x.st.k!=="no");
+    items.filter(x=>x.st.k==="no").forEach(x=>{nrCount++;nr.appendChild(el("li",{text:v(x.it.name,S)+" ("+x.it.ref+")"}));});
+    if(!shown.length)return;
+    let catPend=0;shown.forEach(x=>{if((x.st.k==="ob"||S.rec)&&!S.have[x.it.id])catPend+=x.st.q*unitPrice(x.it,S);});
+    const ul=el("ul",{class:"rows"});
+    shown.forEach(({it,st})=>{
+      const have=!!S.have[it.id];
+      const cb=el("input",{type:"checkbox",id:"h-"+it.id});cb.checked=have;
+      cb.addEventListener("change",()=>{if(cb.checked)S.have[it.id]=true;else delete S.have[it.id];changed();});
+      const pr=el("input",{type:"number",min:"0",step:"0.5",id:"p-"+it.id,"aria-label":"Precio por unidad de "+v(it.name,S)});
+      pr.value=unitPrice(it,S);
+      pr.addEventListener("change",()=>{const n=parseFloat(pr.value);if(isNaN(n)||n<0){delete S.price[it.id];}else S.price[it.id]=n;changed();});
+      const links=el("span",{class:"links"});v(it.links,S).forEach(l=>links.appendChild(el("a",{href:l.u,target:"_blank",rel:"noopener",text:l.t+" ↗"})));
+      const det=v(it.det,S);
+      const sub=st.q*unitPrice(it,S);
+      const row=el("li",{class:"row"+(have?" have":"")},[
+        el("label",{class:"chk",for:"h-"+it.id},[cb,el("span",{text:"Lo tengo"})]),
+        el("div",{class:"info"},[
+          el("div",{class:"name",text:v(it.name,S)}),
+          det?el("p",{class:"det",text:det}):null,
+          el("div",{class:"meta"},[el("span",{class:"st "+st.k,text:st.k==="ob"?"Obligatorio":"Recomendado"}),el("span",{class:"ref",text:it.ref}),links])
+        ]),
+        el("div",{class:"money"},[
+          el("span",{class:"q",text:st.q+" "+it.unit+(st.k==="re"&&!S.rec?" · fuera del presupuesto":"")}),
+          el("span",{class:"pu"},[pr,el("span",{text:"€/"+it.unit})]),
+          el("span",{class:"sub",text:have?"Ya lo tienes":eur(sub)})
+        ])
+      ]);
+      ul.appendChild(row);
+    });
+    box.appendChild(el("div",{class:"cat"},[el("h3",{},[el("span",{text:c.name}),el("span",{class:"sub",text:"Falta "+eur(Math.round(catPend))})]),ul]));
+  });
+  $("notreq").hidden=nrCount===0;
+  $("notreq").querySelector("summary").textContent="No exigido en zona "+S.zone+" ("+nrCount+")";
+}
+
+function renderBar(){
+  const t=totals(S);
+  $("kPend").textContent=eur(Math.round(t.pend));
+  $("kTot").textContent=eur(Math.round(t.tot));
+  $("kProgLab").textContent="Tienes "+t.have+" de "+t.n;
+  $("kFill").style.width=(t.n?Math.round(t.have/t.n*100):0)+"%";
+  $("kZone").textContent=S.zone;
+}
+function renderParams(){
+  $("pPeople").value=S.people;$("pKids").value=S.kids;
+  $("pNight").checked=S.night;$("pGas").checked=S.gas;$("pCrew").checked=S.crew;$("pNote").checked=S.note;$("pRec").checked=S.rec;
+}
+function render(){renderParams();renderZones();renderList();renderBar();}
+
+// Guardado: base de datos del artefacto (todos tus dispositivos) y copia local
+let dbRef=null,saveTimer=null,saving=Promise.resolve(),lastSaved="";
+function setSync(t){$("sync").textContent=t;}
+function changed(){
+  render();
+  try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
+  clearTimeout(saveTimer);saveTimer=setTimeout(save,700);
+}
+function save(){
+  if(!dbRef){setSync("Guardado en este navegador");return;}
+  const body=JSON.stringify(S);if(body===lastSaved)return;
+  setSync("Guardando…");
+  saving=saving.then(()=>dbRef.set(JSON.parse(body)).then(()=>{lastSaved=body;setSync("Guardado en la nube");})
+    .catch(e=>{setSync(e&&e.code==="invalid_argument"?"Solo lectura: no puedes guardar cambios":"No se pudo guardar en la nube; queda en este navegador");}));
+}
+
+[["pPeople","people",1,12],["pKids","kids",0,11]].forEach(([id,key,min,max])=>{
+  $(id).addEventListener("change",e=>{let n=parseInt(e.target.value,10);if(isNaN(n))n=DEFAULTS[key];S[key]=Math.max(min,Math.min(max,n));changed();});
+});
+[["pNight","night"],["pGas","gas"],["pCrew","crew"],["pNote","note"],["pRec","rec"]].forEach(([id,key])=>{
+  $(id).addEventListener("change",e=>{S[key]=e.target.checked;changed();});
+});
+$("resetBtn").addEventListener("click",()=>{$("resetAsk").hidden=false;});
+$("resetNo").addEventListener("click",()=>{$("resetAsk").hidden=true;});
+$("resetYes").addEventListener("click",()=>{$("resetAsk").hidden=true;S.have={};S.price={};changed();});
+
+render();
+setSync("Guardado en este navegador");
+
+(async()=>{
+  try{
+    const db=window.claude&&window.claude.use?await window.claude.use("db"):null;
+    if(!db)return;
+    dbRef=db.doc("checklist/petit");
+    setSync("Conectando…");
+    dbRef.onSnapshot(snap=>{
+      if(snap.exists){
+        const d=snap.data();const body=JSON.stringify(d);
+        if(body!==JSON.stringify(S)&&!snap.metadata.hasPendingWrites){
+          S=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),JSON.parse(body));lastSaved=body;
+          try{localStorage.setItem(LS,body);}catch(e){}
+          render();
+        }
+        setSync("Guardado en la nube");
+      }else{ save(); }
+    },()=>{dbRef=null;setSync("Guardado en este navegador");});
+  }catch(e){}
+})();
+})();
+</script>
